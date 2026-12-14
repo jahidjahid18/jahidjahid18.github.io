@@ -1,0 +1,14 @@
+﻿[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.intruderselfie.app",
+      "sha256_cert_fingerprints": [
+        "B8:F6:BC:7D:35:86:D5:A4:29:C1:96:BA:17:52:D0:30:47:2F:8F:11:45:BF:C5:81:00:61:CB:1D:E2:C0:38:39"
+      ]
+    }
+  }
+]
