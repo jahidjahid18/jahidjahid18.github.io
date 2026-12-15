@@ -294,8 +294,9 @@
             delete dialog, which you approve or deny.
           </li>
           <li>
-            <strong>Purchases:</strong> The optional one-time unlock uses Google
-            Play Billing. Google Play handles the transaction and may process
+            <strong>Purchases:</strong> The optional Monthly, Yearly, and
+            Lifetime unlocks use Google Play Billing. Google Play handles the
+            transaction, subscription renewal, and cancellation and may process
             payment information under Google's own privacy policy. DupMop does
             not receive your payment card or bank details.
           </li>
@@ -318,9 +319,9 @@
         <p>
           The app's release build does not request the Android
           <strong>INTERNET</strong> permission. Photo scanning, grouping, review,
-          and deletion do not use a network connection. The optional purchase is
-          a Google Play transaction and requires Google Play; it is separate
-          from the local photo features.
+          and deletion do not use a network connection. Purchases and
+          subscription status checks are Google Play transactions and require
+          Google Play; they are separate from the local photo features.
         </p>
       </section>
 
@@ -332,12 +333,14 @@
         </p>
         <ul>
           <li>A local count of deletions used in the current calendar month.</li>
-          <li>A local unlocked/premium flag after a verified Google Play purchase.</li>
+          <li>A local lifetime-unlock flag after a verified Google Play Lifetime purchase.</li>
           <li>A local thumbnail cache for the photo grid and review screen.</li>
         </ul>
         <p>
-          Android Auto Backup is disabled for DupMop, so the local deletion count
-          and unlock flag are not included in cloud or device-to-device backups.
+          Monthly and yearly subscription status is checked with Google Play and
+          held only while the app is running. Android Auto Backup is disabled
+          for DupMop, so the local deletion count and Lifetime unlock flag are
+          not included in cloud or device-to-device backups.
           Clearing the app's storage or uninstalling the app removes this local
           data. There is no server-side copy for DupMop to delete.
         </p>
