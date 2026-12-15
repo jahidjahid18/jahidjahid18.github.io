@@ -278,8 +278,8 @@
           The photos, videos, music, and files are processed on your device.
           <strong>No photos, videos, audio, or files are uploaded</strong>,
           transmitted to a server, or shared with another company by DupMop.
-          Thumbnails and scan results are kept locally as part of the app's cache
-          and working state.
+          Thumbnails, file fingerprints, and scan results are kept locally as
+          part of the app's cache and working state.
         </p>
       </section>
 
@@ -307,11 +307,14 @@
           </li>
           <li>
             <strong>Deleting:</strong> DupMop does not receive broad all-files or
-            general storage-write access. For photos, videos, and audio, deletion
-            is requested through Android's own system delete dialog, which you
-            approve or deny. For files chosen through the system picker, DupMop
-            asks you to confirm and then asks the selected document provider to
-            delete the files.
+            general storage-write access. On Android 11 and later, the Android
+            system dialog can move selected photos, videos, and audio to the
+            device's trash, or permanently delete them if you choose that option;
+            you approve or deny every request. Trash items can be restored by you
+            through Android until the trash is emptied. For files chosen through
+            the system picker, DupMop asks you to confirm and then asks the
+            selected document provider to delete the files. Document providers may
+            not support trash, so those deletions are permanent.
           </li>
           <li>
             <strong>Purchases:</strong> The optional Monthly, Yearly, and
@@ -358,6 +361,13 @@
           <li>A local lifetime-unlock flag after a verified Google Play Lifetime purchase.</li>
           <li>A local thumbnail cache for photo and video previews.</li>
           <li>
+            A local performance cache of file fingerprints (SHA-256 hashes and
+            small photo perceptual hashes) with basic file metadata (a local
+            content URI, size, and modified time). This cache is used to skip
+            unchanged files during a rescan, stores no file contents, and stays in
+            the app's private storage.
+          </li>
+          <li>
             Local app preferences: whether onboarding was completed, the scan
             types you chose, the folders and files you selected for scanning, and
             brief last-scan summaries (time, duplicate group counts, and
@@ -376,17 +386,20 @@
       </section>
 
       <section class="card">
-        <h2>Deleting your files</h2>
+        <h2>Deleting and moving files</h2>
         <p>
-          Deletions are permanent. DupMop shows the selected items, their count,
-          and their total size before asking to delete them. For photos, videos,
-          and audio in Android's media library, Android then shows its own
-          confirmation dialog. For files or folders you selected through
-          Android's picker, the DupMop confirmation is the final step before the
-          selected document provider deletes the files. If you cancel the DupMop
-          confirmation, nothing is deleted. If Android shows its own confirmation
-          for a media item and you cancel it, that item is not deleted. DupMop
-          does not request broad all-files access or bypass system media
+          DupMop shows the selected items, their count, and their total size
+          before asking you to continue. For photos, videos, and audio on Android
+          11 and later, the selected media can be moved to the device's trash so
+          you can restore it later from Android. You can instead choose permanent
+          deletion for media; that frees space immediately and cannot be undone
+          through DupMop. For files or folders you selected through Android's
+          picker, the DupMop confirmation is the final step before the selected
+          document provider deletes the files. Document providers may not support
+          trash, so those deletions are permanent. If you cancel the DupMop
+          confirmation, nothing is removed. If Android shows its own confirmation
+          for a media item and you cancel it, that item is not moved or deleted.
+          DupMop does not request broad all-files access or bypass system media
           confirmations.
         </p>
       </section>
