@@ -281,6 +281,17 @@
           Thumbnails, file fingerprints, and scan results are kept locally as
           part of the app's cache and working state.
         </p>
+        <p>
+          Optional previews and guided cleanup presets work on the same data.
+          The compare view decodes bounded local thumbnails (no larger than 768
+          pixels) for photos and videos, and audio preview uses Android's local
+          media player. A preset such as Screenshots or WhatsApp/Telegram only
+          narrows which media Android already exposes to DupMop; it does not
+          read another app's private storage or send a query anywhere. When you
+          tap Open for a video or file, DupMop asks Android to open it in
+          another app; Android may use your default app or ask you to choose
+          one. That app's own privacy policy applies.
+        </p>
       </section>
 
       <section class="card">
@@ -359,7 +370,16 @@
         <ul>
           <li>A local count of deletions used in the current calendar month.</li>
           <li>A local lifetime-unlock flag after a verified Google Play Lifetime purchase.</li>
-          <li>A local thumbnail cache for photo and video previews.</li>
+          <li>
+            A local thumbnail cache for photo and video previews, including
+            bounded thumbnails (up to 768 pixels) used by the compare view.
+          </li>
+          <li>
+            A local cleanup history with timestamps, item counts, byte totals,
+            and item categories for cleanups you completed. It does not store
+            file names, file URIs, paths, or file contents, and you can clear it
+            in the app's History screen.
+          </li>
           <li>
             A local performance cache of file fingerprints (SHA-256 hashes and
             small photo perceptual hashes) with basic file metadata (a local
