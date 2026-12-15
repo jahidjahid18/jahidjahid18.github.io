@@ -6,7 +6,7 @@
     <title>DupMop Privacy Policy</title>
     <meta
       name="description"
-      content="Privacy Policy for DupMop, the on-device duplicate and similar photo cleaner."
+      content="Privacy Policy for DupMop, the on-device duplicate photo, video, audio, and file cleaner."
     />
     <meta name="theme-color" content="#00a86b" />
     <style>
@@ -246,36 +246,40 @@
       </header>
 
       <section class="highlight" aria-label="Summary">
-        All scanning happens on your device. No photos are uploaded.
+        All scanning happens on your device. No photos, videos, music, or files are uploaded.
       </section>
 
       <section class="card">
         <h2>Overview</h2>
         <p>
-          DupMop is an Android app for finding and deleting duplicate and similar
-          photos. This policy explains how the app handles information in version
-          0.1.0. The app package is <strong>com.dupmop.app</strong>.
+          DupMop is an Android app for finding and deleting exact duplicate
+          photos, videos, music, and other files, plus similar photos. This policy
+          explains how the app handles information. The app package is
+          <strong>com.dupmop.app</strong>.
         </p>
         <p>
           DupMop does not have a user account system. It does not operate a
-          developer server for this app and does not send your photo library to
-          one.
+          developer server for this app and does not send your photo, video,
+          audio, or file library to one.
         </p>
       </section>
 
       <section class="card">
-        <h2>Photos and videos</h2>
+        <h2>Photos, videos, music, and files</h2>
         <p>
-          With your permission, DupMop reads the photos and videos that Android
-          makes available to it. It uses those files only to show your library,
-          find duplicate or similar photos, suggest which copy to keep, and
-          perform the deletion you confirm.
+          With your permission, DupMop reads the photos, videos, and audio that
+          Android makes available to it. For other files, DupMop can read only
+          the folders or individual files you choose through Android's system
+          picker. It uses those files only to find duplicates, show the items you
+          selected, suggest which copy to keep where applicable, and perform the
+          deletion you confirm.
         </p>
         <p>
-          The photos and videos are processed on your device. <strong>No photos
-          are uploaded</strong>, transmitted to a server, or shared with another
-          company by DupMop. Thumbnails and scan results are kept locally as part
-          of the app's cache and working state.
+          The photos, videos, music, and files are processed on your device.
+          <strong>No photos, videos, audio, or files are uploaded</strong>,
+          transmitted to a server, or shared with another company by DupMop.
+          Thumbnails and scan results are kept locally as part of the app's cache
+          and working state.
         </p>
       </section>
 
@@ -289,9 +293,25 @@
             permission for the same purpose.
           </li>
           <li>
-            <strong>Deleting:</strong> DupMop does not receive all-files or
-            storage-write access. Deletion is requested through Android's system
-            delete dialog, which you approve or deny.
+            <strong>Music and audio:</strong> Android 13 and later uses the
+            media-audio permission for music and other audio. Android 11 and 12
+            uses the legacy media-read permission for the same purpose.
+          </li>
+          <li>
+            <strong>Files and folders:</strong> DupMop does not request
+            all-files access or a broad storage permission. Non-media files are
+            available only when you choose a folder or individual files with
+            Android's system picker. Android keeps a local record of that grant
+            so the chosen sources can be used again, and you can remove it in
+            Android Settings.
+          </li>
+          <li>
+            <strong>Deleting:</strong> DupMop does not receive broad all-files or
+            general storage-write access. For photos, videos, and audio, deletion
+            is requested through Android's own system delete dialog, which you
+            approve or deny. For files chosen through the system picker, DupMop
+            asks you to confirm and then asks the selected document provider to
+            delete the files.
           </li>
           <li>
             <strong>Purchases:</strong> The optional Monthly, Yearly, and
@@ -303,7 +323,8 @@
         </ul>
         <p>
           Permissions can be changed in Android Settings. If you deny or remove
-          media access, some or all scanning and review features will not work.
+          media access, or remove a folder or file grant, some or all scanning
+          and review features will not work.
         </p>
       </section>
 
@@ -313,15 +334,16 @@
         <ul>
           <li>There are no DupMop accounts and no sign-in.</li>
           <li>There are no advertising, analytics, or crash-reporting features in the app.</li>
-          <li>No photo, video, file name, or library content is sent off your device by DupMop.</li>
+          <li>No photo, video, audio, file name, or library content is sent off your device by DupMop.</li>
           <li>No location, contacts, microphone, camera, or health data is requested.</li>
         </ul>
         <p>
           The app's release build does not request the Android
-          <strong>INTERNET</strong> permission. Photo scanning, grouping, review,
-          and deletion do not use a network connection. Purchases and
-          subscription status checks are Google Play transactions and require
-          Google Play; they are separate from the local photo features.
+          <strong>INTERNET</strong> permission. Photo, video, audio, and file
+          scanning, grouping, review, and deletion do not use a network
+          connection. Purchases and subscription status checks are Google Play
+          transactions and require Google Play; they are separate from the local
+          scanning features.
         </p>
       </section>
 
@@ -334,7 +356,8 @@
         <ul>
           <li>A local count of deletions used in the current calendar month.</li>
           <li>A local lifetime-unlock flag after a verified Google Play Lifetime purchase.</li>
-          <li>A local thumbnail cache for the photo grid and review screen.</li>
+          <li>A local thumbnail cache for photo and video previews.</li>
+          <li>Android's local record of the folder or file grants you gave through the system picker.</li>
         </ul>
         <p>
           Monthly and yearly subscription status is checked with Google Play and
@@ -347,12 +370,18 @@
       </section>
 
       <section class="card">
-        <h2>Deleting your photos</h2>
+        <h2>Deleting your files</h2>
         <p>
           Deletions are permanent. DupMop shows the selected items, their count,
-          and their total size before asking Android to delete them. Android then
-          shows its own confirmation dialog. If you cancel either step, nothing
-          is deleted. DupMop does not bypass Android's confirmation.
+          and their total size before asking to delete them. For photos, videos,
+          and audio in Android's media library, Android then shows its own
+          confirmation dialog. For files or folders you selected through
+          Android's picker, the DupMop confirmation is the final step before the
+          selected document provider deletes the files. If you cancel the DupMop
+          confirmation, nothing is deleted. If Android shows its own confirmation
+          for a media item and you cancel it, that item is not deleted. DupMop
+          does not request broad all-files access or bypass system media
+          confirmations.
         </p>
       </section>
 
@@ -362,7 +391,7 @@
           The Success screen has an optional Share action. It uses Android's
           share sheet to send a short text summary (for example, a space-freed
           figure) to an app or person you choose. DupMop does not attach your
-          photos to that share.
+          photos or files to that share.
         </p>
       </section>
 
@@ -401,7 +430,7 @@
       </section>
 
       <footer>
-        DupMop — Duplicate Photo Cleaner · Privacy Policy · Last updated December 15, 2026
+        DupMop — Duplicate File Cleaner · Privacy Policy · Last updated December 15, 2026
       </footer>
     </main>
   </body>
