@@ -357,13 +357,19 @@
           <li>A local count of deletions used in the current calendar month.</li>
           <li>A local lifetime-unlock flag after a verified Google Play Lifetime purchase.</li>
           <li>A local thumbnail cache for photo and video previews.</li>
+          <li>
+            Local app preferences: whether onboarding was completed, the scan
+            types you chose, the folders and files you selected for scanning, and
+            brief last-scan summaries (time, duplicate group counts, and
+            reclaimable sizes).
+          </li>
           <li>Android's local record of the folder or file grants you gave through the system picker.</li>
         </ul>
         <p>
           Monthly and yearly subscription status is checked with Google Play and
           held only while the app is running. Android Auto Backup is disabled
-          for DupMop, so the local deletion count and Lifetime unlock flag are
-          not included in cloud or device-to-device backups.
+          for DupMop, so these local records are not included in cloud or
+          device-to-device backups.
           Clearing the app's storage or uninstalling the app removes this local
           data. There is no server-side copy for DupMop to delete.
         </p>
