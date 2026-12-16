@@ -285,13 +285,14 @@
         <p>
           Optional previews and guided cleanup presets work on the same data.
           The compare view decodes bounded local thumbnails (no larger than 768
-          pixels) for photos and videos, and audio preview uses Android's local
-          media player. A preset such as Screenshots or WhatsApp/Telegram only
-          narrows which media Android already exposes to DupMop; it does not
-          read another app's private storage or send a query anywhere. When you
-          tap Open for a video or file, DupMop asks Android to open it in
-          another app; Android may use your default app or ask you to choose
-          one. That app's own privacy policy applies.
+          pixels) for images. In the review list, tapping an image opens a local
+          side-by-side comparison, while tapping a video, audio file, PDF, or
+          other document hands that item to an app on the device; Android may
+          use your default app or ask you to choose one. A preset such as
+          Screenshots or WhatsApp/Telegram only narrows which media Android
+          already exposes to DupMop; it does not read another app's private
+          storage or send a query anywhere. That opened app's own privacy policy
+          applies.
         </p>
         <p>
           Version 0.8 adds Storage Lens, Folder compare, similar-video matching,
@@ -309,6 +310,13 @@
           local rules; reminders use local notifications and Android alarms.
           Widgets and Quick Settings tiles are one-tap shortcuts that start the
           Screenshots guided cleanup; they do not scan in the background.
+        </p>
+        <p>
+          Version 0.9 adds per-item verification: tapping an image opens a local
+          side-by-side comparison, and tapping a video, audio file, PDF, or other
+          document hands that item to the app you choose through Android. The
+          comparison uses the same bounded local thumbnails. DupMop does not copy
+          or upload those files.
         </p>
       </section>
 
