@@ -318,6 +318,16 @@
           comparison uses the same bounded local thumbnails. DupMop does not copy
           or upload those files.
         </p>
+        <p>
+          Version 0.10 saves an in-progress review (the scan request, Keep
+          selections, filters, search, keep rule, and scroll position) and
+          review-safety rules (protected copies or folders and hidden
+          "Not duplicates" groups) only in app-private local storage so the
+          review can be resumed and those choices can persist. These records
+          contain local item keys, folder identities and labels, and scan
+          choices; they contain no file contents and are not uploaded. Clearing
+          app storage removes them.
+        </p>
       </section>
 
       <section class="card">
