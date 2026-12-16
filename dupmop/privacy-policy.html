@@ -253,8 +253,9 @@
         <h2>Overview</h2>
         <p>
           DupMop is an Android app for finding and deleting exact duplicate
-          photos, videos, music, and other files, plus similar photos. This policy
-          explains how the app handles information. The app package is
+          photos, videos, music, and other files, plus similar photos, similar
+          videos, and similar music. This policy explains how the app handles
+          information. The app package is
           <strong>com.dupmop.app</strong>.
         </p>
         <p>
@@ -292,6 +293,23 @@
           another app; Android may use your default app or ask you to choose
           one. That app's own privacy policy applies.
         </p>
+        <p>
+          Version 0.8 adds Storage Lens, Folder compare, similar-video matching,
+          audio fingerprinting, cleanup recipes, and home-screen/Quick Settings
+          shortcuts. Storage Lens reads metadata for media Android exposes and
+          the folders you chose, and reports the largest items plus duplicate
+          savings from your local scan summaries. Folder compare reads two
+          folders you choose and hashes their files locally to show matching,
+          only-in-one-folder, and changed files; it does not change either
+          folder. Similar videos uses sampled local frames and short video frame
+          hashes. Similar music uses short local audio fingerprints so it can
+          match the same music across bitrates and formats. These calculations
+          run on demand, are kept only as derived fingerprints in the local
+          cache, and are never uploaded. Cleanup recipes and their reminders are
+          local rules; reminders use local notifications and Android alarms.
+          Widgets and Quick Settings tiles are one-tap shortcuts that start the
+          Screenshots guided cleanup; they do not scan in the background.
+        </p>
       </section>
 
       <section class="card">
@@ -326,6 +344,20 @@
             the system picker, DupMop asks you to confirm and then asks the
             selected document provider to delete the files. Document providers may
             not support trash, so those deletions are permanent.
+          </li>
+          <li>
+            <strong>Notifications:</strong> Android 13 and later asks for
+            permission before DupMop can show the local cleanup reminders you
+            enable. DupMop uses only local notifications; there is no push
+            service, no DupMop server, and notification content is not sent off
+            the device. You can deny or revoke this permission, and reminders can
+            also be turned off or deleted per recipe.
+          </li>
+          <li>
+            <strong>Reminder alarms:</strong> DupMop uses Android's local,
+            inexact repeating alarms and asks for the normal "receive boot
+            completed" permission so enabled recipes can be rescheduled after a
+            reboot or app update. These alarms are only for local reminders.
           </li>
           <li>
             <strong>Purchases:</strong> The optional Monthly, Yearly, and
@@ -381,20 +413,30 @@
             in the app's History screen.
           </li>
           <li>
-            A local performance cache of file fingerprints (SHA-256 hashes and
-            small photo perceptual hashes) with basic file metadata (a local
-            content URI, size, and modified time). This cache is used to skip
-            unchanged files during a rescan, stores no file contents, and stays in
-            the app's private storage.
+            A local performance cache of file fingerprints (SHA-256 hashes,
+            small photo perceptual hashes, video frame hashes, and audio
+            fingerprints) with basic file metadata (a local content URI, size,
+            and modified time). This cache is used to skip unchanged files
+            during a rescan, stores no file contents, and stays in the app's
+            private storage.
+          </li>
+          <li>
+            Local cleanup recipes: a name, scan source/preset, optional age
+            threshold, keep rule, and reminder interval (off, daily, weekly, or
+            every 30 days). A recipe stores no file names, file URIs, paths, or
+            file contents. Folder compare selections are used for the current
+            comparison and are not saved as a recipe or app preference.
           </li>
           <li>
             Local app preferences: whether onboarding was completed, the scan
             types you chose, the folders and files you selected for scanning,
             brief last-scan summaries (time, duplicate group counts, and
             reclaimable sizes), and the appearance you picked (follow-system,
-            light, or dark mode and your chosen color style).
+            light, or dark mode, your chosen color style, or optional Material
+            You wallpaper colors).
           </li>
           <li>Android's local record of the folder or file grants you gave through the system picker.</li>
+          <li>Android's local alarm schedule and notification channel for cleanup recipes you enabled.</li>
         </ul>
         <p>
           Monthly and yearly subscription status is checked with Google Play and
